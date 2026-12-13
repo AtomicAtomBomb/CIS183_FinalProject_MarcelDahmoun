@@ -17,14 +17,14 @@ public class Database extends SQLiteOpenHelper
 
     public Database (Context c)
     {
-        super(c, database_name, null, 8);
+        super(c, database_name, null, 12);
     }
 
     @Override
     public void onCreate(SQLiteDatabase db)
     {
         db.execSQL("CREATE TABLE " + users_table_name + " (email TEXT primary key not null, fname varchar(50), lname varchar(50), password varchar(50));");
-        db.execSQL("CREATE TABLE " + games_table_name + " (gameID integer primary key autoincrement not null, email varchar(50), score integer, FOREIGN KEY (email) REFERENCES " + users_table_name + " (email));");
+        db.execSQL("CREATE TABLE " + games_table_name + " (gameID integer primary key autoincrement not null, email varchar(50), score integer, FOREIGN KEY (email) REFERENCES " + users_table_name + " (email) ON UPDATE CASCADE);");
     }
 
     @Override
